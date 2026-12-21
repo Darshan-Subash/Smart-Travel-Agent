@@ -2,7 +2,6 @@ import os
 import re
 import time
 
-os.environ["OPENAI_API_KEY"]           = "not-used"
 os.environ["CREWAI_DISABLE_BRAVE_SEARCH"] = "true"
 os.environ["BRAVE_API_KEY"]               = ""
 os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"
@@ -34,7 +33,7 @@ def get_available_llms():
 
     if os.getenv("GROQ_API_KEY"):
         llms.append(LLM(
-            model="openai/gpt-oss-20b",
+            model="groq/openai/gpt-oss-20b",
             api_key=os.getenv("GROQ_API_KEY"),
         ))
 
@@ -133,5 +132,5 @@ class SmartTravelCrew:
 
         raise RuntimeError(
             f"All {len(self.llms)} LLM(s) failed. Last error: {last_error}\n"
-            "Tip: Add ANTHROPIC_API_KEY or MISTRAL_API_KEY in .env and uncomment in crew.py."
+            "Check that GROQ_API_KEY in .env is a valid Groq API key and restart the app after changing it."
         )
